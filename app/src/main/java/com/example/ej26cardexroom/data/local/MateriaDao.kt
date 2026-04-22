@@ -24,4 +24,7 @@ interface MateriaDao {
         ORDER BY semestrePlan, clave
     """)
     fun getMateriasFaltantes(): Flow<List<MateriaEntity>>
+
+    @Query("SELECT COALESCE(SUM(creditos), 0) FROM materias")
+    fun getTotalCreditosPlan(): Flow<Int>
 }
